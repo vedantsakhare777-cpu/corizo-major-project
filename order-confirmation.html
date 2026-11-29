@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Placed - VERISE</title>
+    <link rel="stylesheet" href="order.css">
+</head>
+<body>
+    <header>
+        <h2>VERISE</h2>
+        <a href="index.html">Home</a>
+        <a href="my-orders.html">My Orders</a>
+    </header>
+
+    <main class="message-box">
+        <h1>Order Placed Successfully!</h1>
+        <p>Thank you for shopping with us.</p>
+        <p>Your Order ID is: <strong id="orderId"></strong></p>
+        <p>Payment Method: Cash on Delivery</p>
+        <a href="my-orders.html"><button>View My Orders</button></a>
+        <a href="index.html"><button>Continue Shopping</button></a>
+    </main>
+
+    <script>
+        var orders = JSON.parse(localStorage.getItem("orders")) || [];
+        if (orders.length > 0) {
+            document.getElementById("orderId").innerText = orders[0].orderId;
+        }
+    </script>
+</body>
+</html>

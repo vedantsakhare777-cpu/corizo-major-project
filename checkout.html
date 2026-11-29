@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - VERISE</title>
+    <link rel="stylesheet" href="order.css">
+</head>
+<body>
+    <header>
+        <h2>VERISE</h2>
+        <a href="index.html">Home</a>
+        <a href="cart.html">Cart</a>
+        <a href="my-orders.html">My Orders</a>
+    </header>
+
+    <main>
+        <h1>Checkout</h1>
+        <p>Enter your delivery details below.</p>
+
+        <div class="checkout-box">
+            <form id="checkoutForm">
+                <h2>Customer Details</h2>
+
+                <label>Full Name</label>
+                <input type="text" id="name" required>
+
+                <label>Email</label>
+                <input type="email" id="email" required>
+
+                <label>Phone Number</label>
+                <input type="text" id="phone" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required>
+
+                <label>Address</label>
+                <textarea id="address" required></textarea>
+
+                <label>City</label>
+                <input type="text" id="city" required>
+
+                <label>PIN Code</label>
+                <input type="text" id="pincode" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" required>
+
+                <h2>Payment Method</h2>
+                <p>
+                    <input type="radio" name="payment" value="Cash on Delivery" checked>
+                    Cash on Delivery
+                </p>
+
+                <h2>Order Summary</h2>
+                <div id="orderItems"></div>
+                <h3>Total: Rs.<span id="total">0</span></h3>
+
+                <button type="submit">Place Order</button>
+                <p id="message"></p>
+            </form>
+        </div>
+    </main>
+    <script src="orders.js"></script>
+</body>
+</html>
