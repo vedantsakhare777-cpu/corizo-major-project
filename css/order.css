@@ -1,0 +1,87 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #222;
+}
+
+header {
+    background-color: #244b38;
+    color: white;
+    padding: 15px 25px;
+}
+
+header h2 {
+    display: inline-block;
+    margin-right: 30px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-right: 18px;
+}
+
+main {
+    width: 85%;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.checkout-box, .message-box, .order-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+input:not([type="radio"]), textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+textarea {
+    height: 75px;
+}
+
+button {
+    background-color: #244b38;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    margin-top: 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #376b50;
+}
+
+.order-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.order-card h3 {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 92%;
+    }
+
+    header h2 {
+        display: block;
+    }
+}
