@@ -315,3 +315,10 @@ tr:last-child td{border:0}
 .status{padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:.85rem}
 .wrap-cell{white-space:normal;min-width:200px}
 @media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+/* ---------- Real photos instead of icons ---------- */
+.cat .em{position:relative;width:64px;height:64px;overflow:hidden;border-radius:14px;background:var(--soft)}
+.cat .em img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.cat:hover .em img{transform:scale(1.08)}
+
+/* hide the placeholder icon behind product photos (the tinted background stays) */
+.pimg .ph,.dimg .ph,.cthumb .ph{display:none}
