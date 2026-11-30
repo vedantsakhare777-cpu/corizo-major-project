@@ -300,3 +300,18 @@ tr:last-child td{border:0}
   .cthumb{width:80px;height:80px}
   .citem .qty,.citem .ctotal{grid-column:2;justify-self:start;text-align:left}
 }
+/* ---------- Admin additions (Person 4) ---------- */
+.field select,.field textarea{width:100%;padding:12px 15px;background:var(--cloud);border:1.5px solid var(--line);border-radius:var(--r);font:inherit;transition:.2s}
+.field select:focus,.field textarea:focus{outline:0;background:#fff;border-color:var(--blue);box-shadow:0 0 0 4px rgba(35,71,213,.1)}
+.field.bad select,.field.bad textarea{border-color:var(--bad)}
+.form-card{max-width:720px;margin-top:16px;padding:26px;background:#fff;border:1px solid var(--line);border-radius:var(--rc)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form-grid .full{grid-column:1/-1}
+.thumb{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--soft)}
+.row-btn{padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:.82rem;font-weight:600;color:var(--navy)}
+.row-btn:hover{border-color:var(--blue);color:var(--blue)}
+.row-btn.del{color:var(--bad)}
+.row-btn.del:hover{border-color:var(--bad)}
+.status{padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:.85rem}
+.wrap-cell{white-space:normal;min-width:200px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
