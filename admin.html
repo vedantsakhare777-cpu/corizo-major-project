@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | VERISE</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="navbar"></div>
+
+<main class="container admin" id="adminWrap" hidden>
+  <aside class="side">
+    <button data-panel="dash" class="active" onclick="showPanel('dash')">Dashboard</button>
+    <button data-panel="add" onclick="resetProductForm(); showPanel('add')">Add Product</button>
+    <button data-panel="products" onclick="showPanel('products')">View Products</button>
+    <button data-panel="customers" onclick="showPanel('customers')">View Customers</button>
+    <button data-panel="orders" onclick="showPanel('orders')">View Orders</button>
+    <button onclick="logout('admin-login.html')">Logout</button>
+  </aside>
+
+  <section>
+    <!-- Dashboard -->
+    <div class="panel show" id="p-dash">
+      <h1>Admin Dashboard</h1>
+      <p class="sub">A quick look at your store.</p>
+      <div class="stats" id="stats"></div>
+      <h2>Recent orders</h2>
+      <div id="recentOrders"></div>
+    </div>
+
+    <!-- Add / Edit product -->
+    <div class="panel" id="p-add">
+      <h1 id="formTitle">Add product</h1>
+      <p class="sub">Use an image URL (no file upload).</p>
+      <form class="form-card" id="productForm" novalidate>
+        <input type="hidden" id="apId">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="apName">Product name</label>
+            <input id="apName" type="text">
+            <div class="err" id="apNameErr"></div>
+          </div>
+          <div class="field">
+            <label for="apCat">Category</label>
+            <select id="apCat"></select>
+          </div>
+          <div class="field">
+            <label for="apStock">Stock (1 or more)</label>
+            <input id="apStock" type="number" min="1" step="1" value="20">
+            <div class="err" id="apStockErr"></div>
+          </div>
+          <div class="field">
+            <label for="apPrice">Price (₹)</label>
+            <input id="apPrice" type="number" min="1" step="1">
+            <div class="err" id="apPriceErr"></div>
+          </div>
+          <div class="field">
+            <label for="apMrp">MRP (₹) – optional</label>
+            <input id="apMrp" type="number" min="0" step="1" placeholder="0 = no discount">
+            <div class="err" id="apMrpErr"></div>
+          </div>
+          <div class="field full">
+            <label for="apImg">Image URL</label>
+            <input id="apImg" type="url" placeholder="https://...">
+            <div class="err" id="apImgErr"></div>
+          </div>
+          <div class="field full">
+            <label for="apDesc">Description</label>
+            <textarea id="apDesc" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="btns">
+          <button class="btn btn-primary" type="submit" id="saveBtn">Add product</button>
+          <button class="btn btn-ghost" type="button" id="cancelEdit" hidden onclick="resetProductForm()">Cancel edit</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- View products -->
+    <div class="panel" id="p-products">
+      <h1>Products</h1>
+      <div id="productsTable"></div>
+    </div>
+
+    <!-- View customers -->
+    <div class="panel" id="p-customers">
+      <h1>Customers</h1>
+      <div id="customersTable"></div>
+    </div>
+
+    <!-- View orders -->
+    <div class="panel" id="p-orders">
+      <h1>Orders</h1>
+      <p class="sub">Change the status and it updates on the customer's My Orders page.</p>
+      <div id="ordersTable"></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer"></div>
+<script src="js/app.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
