@@ -53,7 +53,39 @@ const KEYWORDS = {
   13: 'tshirt', 14: 'bottle', 15: 'pencils', 16: 'lipstick'
 };
 
-const imgOf = p => p.img ||
+// Real photos for products 1-16 (products 17-20 already have their own)
+const PRODUCT_IMAGES = {
+  1: U('photo-1505740420928-5e560c06d30e'),   // headphones
+  2: U('photo-1523275335684-37898b6baf30'),   // smartwatch
+  3: U('photo-1551028719-00167b16eac5'),      // denim jacket
+  4: U('photo-1542291026-7eec264c27ff'),      // running shoes
+  5: U('photo-1507473885765-e6ed057f782c'),   // table lamp
+  6: U('photo-1620916566398-39f1143ab7be'),   // vitamin C serum
+  7: U('photo-1544947950-fa07a98d237f'),      // book
+  8: U('photo-1601925260368-ae2f83cf8b7f'),   // yoga mat
+  9: U('photo-1587829741301-dc798b83add3'),   // keyboard
+  10: U('photo-1558060370-d644479cb6f7'),     // building blocks
+  11: U('photo-1586201375761-83865001e31c'),  // rice
+  12: U('photo-1553062407-98eeb64c6a62'),     // backpack
+  13: U('photo-1521572163474-6864f9cf17ab'),  // t-shirt
+  14: U('photo-1602143407151-7111542de6e8'),  // steel bottle
+  15: U('photo-1513364776144-60967b0f800f'),  // colour pencils
+  16: U('photo-1586495777744-4413f21062fa')   // lip colour
+};
+
+// Photos for the category cards on the homepage
+const CAT_IMAGES = {
+  'Electronics':   U('photo-1498049794561-7780e7231661'),
+  'Fashion':       U('photo-1445205170230-053b83016050'),
+  'Home & Living': U('photo-1555041469-a586c61ea9bc'),
+  'Beauty':        U('photo-1596462502278-27bfdc403348'),
+  'Books':         U('photo-1512820790803-83ca734da794'),
+  'Sports':        U('photo-1517836357463-d25dfeac3438'),
+  'Grocery':       U('photo-1542838132-92c53300491e'),
+  'Toys':          U('photo-1596461404969-9ae70f2830c1')
+};
+
+const imgOf = p => p.img || PRODUCT_IMAGES[p.id] ||
   `https://loremflickr.com/800/640/${KEYWORDS[p.id]}?lock=${p.id}`;
 const stockOf = p => p.stock || 20;
 const descOf = p => p.desc ||
@@ -393,7 +425,7 @@ function renderHome() {
     const count = PRODUCTS.filter(p => p.cat === name).length;
     return `
       <a class="cat" href="products.html?cat=${encodeURIComponent(name)}">
-        <span class="em">${icon(iconName)}</span>
+      <span class="em"><img src="${CAT_IMAGES[name]}" alt="${esc(name)}" loading="lazy" onerror="this.remove()"></span>
         <div><b>${esc(name)}</b><small>${count} ${count === 1 ? 'product' : 'products'}</small></div>
       </a>`;
   }).join('');
