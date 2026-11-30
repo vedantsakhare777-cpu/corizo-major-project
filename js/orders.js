@@ -1,5 +1,19 @@
 function getCart() {
-    return JSON.parse(localStorage.getItem("cart")) || [];
+    var raw = JSON.parse(localStorage.getItem("verise_cart")) || [];
+    var products = JSON.parse(localStorage.getItem("verise_products")) || [];
+    var cart = [];
+
+    for (var i = 0; i < raw.length; i++) {
+        var id = typeof raw[i] === "number" ? raw[i] : raw[i].id;
+        var qty = typeof raw[i] === "number" ? 1 : raw[i].qty;
+
+        for (var j = 0; j < products.length; j++) {
+            if (products[j].id === id) {
+                cart.push({ id: id, name: products[j].name, price: products[j].price, quantity: qty });
+            }
+        }
+    }
+    return cart;
 }
 
 function calculateTotal(cart) {
@@ -83,13 +97,14 @@ function placeOrder(event) {
         total: calculateTotal(cart),
         paymentMethod: "Cash on Delivery",
         status: "Order Placed",
+                userEmail: sessionStorage.getItem("verise_user") || localStorage.getItem("verise_remember") || "",
         orderDate: new Date().toLocaleString()
     };
 
     var orders = JSON.parse(localStorage.getItem("orders")) || [];
     orders.unshift(order);
     localStorage.setItem("orders", JSON.stringify(orders));
-    localStorage.setItem("cart", "[]");
+       localStorage.setItem("verise_cart", "[]");
     window.location.href = "order-confirmation.html";
 }
 
@@ -101,6 +116,8 @@ function showMyOrders() {
     }
 
     var orders = JSON.parse(localStorage.getItem("orders")) || [];
+    var me = sessionStorage.getItem("verise_user") || localStorage.getItem("verise_remember");
+    orders = orders.filter(function (o) { return o.userEmail === me; });
 
     if (orders.length === 0) {
         ordersDiv.innerHTML = "<p>You have not placed any orders yet.</p>";
