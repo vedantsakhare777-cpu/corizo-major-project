@@ -4,7 +4,7 @@
 // img is optional: if missing, the site looks for images/p<ID>.jpg
 const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`;
 
-const PRODUCTS = [
+const DEFAULT_PRODUCTS = [
   { id: 1, name: 'Aero Wireless Headphones', cat: 'Electronics', price: 2499, mrp: 3999, rating: 4.5 },
   { id: 2, name: 'Pulse Smartwatch', cat: 'Electronics', price: 3999, mrp: 5499, rating: 4.3 },
   { id: 3, name: 'Urban Denim Jacket', cat: 'Fashion', price: 1799, mrp: 2499, rating: 4.2 },
@@ -36,7 +36,15 @@ const PRODUCTS = [
     img: U('photo-1612799897310-293b5811d300'),
     desc: 'A pair of slow-cured soaps made with nourishing oils and a soft, clean scent. Thoughtful care for everyday skin.' }
 ];
-
+// Products now live in localStorage so the admin can add / edit / delete them.
+const PRODUCTS = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('verise_products'));
+    if (Array.isArray(saved)) return saved;
+  } catch (e) {}
+  localStorage.setItem('verise_products', JSON.stringify(DEFAULT_PRODUCTS));
+  return DEFAULT_PRODUCTS;
+})();
 // Search word used to find a photo for each product (products 17-20 already have their own photos)
 const KEYWORDS = {
   1: 'headphones', 2: 'smartwatch', 3: 'jacket', 4: 'sneakers',
@@ -288,7 +296,7 @@ function renderFooter() {
             <a href="https://x.com" target="_blank" rel="noopener">X</a>
           </div>
         </div>
-        <div><h4>Help</h4>${link('Help Center')}${link('Return Policy')}</div>
+       <div><h4>Help</h4>${link('Help Center')}${link('Return Policy')}<a href="admin-login.html">Admin Login</a></div>
         <div><h4>Legal</h4>${link('Privacy Policy')}${link('Terms & Conditions')}</div>
         <div id="contact"><h4>Contact Us</h4><p>support@verise.com</p><p>Mon–Sat, 9 am – 6 pm</p></div>
       </div>
@@ -533,7 +541,7 @@ function checkout() {
     setTimeout(() => (location.href = 'login.html'), 900);
     return;
   }
-  info('Checkout');
+   location.href = 'checkout.html';
 }
 
 /* ---------- Startup ---------- */
