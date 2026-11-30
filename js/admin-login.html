@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | VERISE</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="navbar"></div>
+
+<main class="auth">
+  <aside class="auth-side">
+    <h2>Admin area</h2>
+    <p>Manage products, customers and orders.</p>
+    <ul>
+      <li>Add and edit products</li>
+      <li>See all customers</li>
+      <li>Update order status</li>
+    </ul>
+  </aside>
+
+  <section class="auth-card">
+    <h1>Admin login</h1>
+    <p class="sub">Authorised staff only.</p>
+    <div id="msg" class="msg"></div>
+
+    <form id="adminForm" novalidate>
+      <div class="field">
+        <label for="email">Admin email</label>
+        <input id="email" type="email" autocomplete="username">
+        <div class="err" id="emailErr"></div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password">
+        <div class="err" id="passwordErr"></div>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Login as admin</button>
+    </form>
+  </section>
+</main>
+
+<div id="footer"></div>
+<script src="js/app.js"></script>
+<script>
+const ADMIN_EMAIL = 'admin@verise.com';
+// SHA-256 hash of the password "admin123"
+const ADMIN_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
+
+async function hash(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+if (sessionStorage.getItem('verise_admin')) location.href = 'admin.html';
+
+document.getElementById('adminForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const email = document.getElementById('email').value.trim().toLowerCase();
+  const password = document.getElementById('password').value;
+  let ok = true;
+
+  if (!isEmail(email)) { setErr('email', 'Enter a valid email address.'); ok = false; } else setErr('email', '');
+  if (!password) { setErr('password', 'Please enter your password.'); ok = false; } else setErr('password', '');
+  if (!ok) return;
+
+  if (email !== ADMIN_EMAIL || await hash(password) !== ADMIN_HASH) {
+    showMsg('Incorrect admin email or password.', false);
+    return;
+  }
+
+  sessionStorage.setItem('verise_admin', email);
+  showMsg('Welcome, admin! Redirecting…', true);
+  setTimeout(() => (location.href = 'admin.html'), 700);
+});
+</script>
+</body>
+</html>
